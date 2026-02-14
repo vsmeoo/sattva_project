@@ -1,58 +1,77 @@
 import SectionReveal from "./SectionReveal";
+import { motion } from "framer-motion";
 
 const steps = [
   {
     num: "01",
     title: "Initial Consultation",
-    desc: "A confidential first session to understand your concerns, history, and what you hope to achieve through therapy.",
+    desc: "A confidential first session to understand your concerns, background, and therapeutic goals.",
   },
   {
     num: "02",
     title: "Assessment",
-    desc: "When needed, standardized assessments help build a clearer picture of specific challenges or conditions.",
+    desc: "Standardized tools to build a clinical picture — used only when they add genuine clarity.",
   },
   {
     num: "03",
-    title: "Personalized Therapy Plan",
-    desc: "A structured plan tailored to your goals, using evidence-based approaches suited to your situation.",
+    title: "Therapy Plan",
+    desc: "A structured, personalized framework using evidence-based methods suited to your situation.",
   },
   {
     num: "04",
     title: "Ongoing Support",
-    desc: "Regular sessions with progress reviews, adjustments, and practical tools you can apply between appointments.",
+    desc: "Regular sessions with progress tracking, practical tools, and plan adjustments as you grow.",
   },
 ];
 
 const ApproachSection = () => (
-  <section id="approach" className="py-20 md:py-28">
-    <div className="container mx-auto px-4 md:px-8">
+  <section id="approach" className="py-24 md:py-32 relative grain-overlay overflow-hidden bg-background">
+    <div className="container mx-auto px-4 md:px-8 relative z-10">
       <SectionReveal>
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-primary font-medium text-sm uppercase tracking-wide mb-2">
-            Our Process
-          </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
+        <div className="text-center max-w-2xl mx-auto mb-20">
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <span className="w-8 h-[2px] bg-accent" />
+            <p className="text-accent font-medium text-sm uppercase tracking-widest">
+              Our Process
+            </p>
+            <span className="w-8 h-[2px] bg-accent" />
+          </div>
+          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
             How Therapy Works at Sattva
           </h2>
         </div>
       </SectionReveal>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {steps.map((step, i) => (
-          <SectionReveal key={step.num} delay={i * 0.1}>
-            <div className="relative">
-              <span className="text-5xl font-heading font-bold text-primary/10">
-                {step.num}
-              </span>
-              <h3 className="font-heading text-lg font-semibold text-foreground mt-2 mb-3">
-                {step.title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {step.desc}
-              </p>
-            </div>
-          </SectionReveal>
-        ))}
+      {/* Horizontal timeline */}
+      <div className="relative">
+        {/* Connector line — hidden on mobile */}
+        <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[2px] bg-border" />
+        
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6">
+          {steps.map((step, i) => (
+            <SectionReveal key={step.num} delay={i * 0.12}>
+              <div className="relative text-center lg:text-left">
+                {/* Timeline node */}
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.15 }}
+                  className="w-10 h-10 rounded-full bg-primary flex items-center justify-center mx-auto lg:mx-0 mb-6 relative z-10 shadow-md"
+                >
+                  <span className="text-primary-foreground text-xs font-bold">{step.num}</span>
+                </motion.div>
+                
+                <h3 className="font-heading text-xl font-semibold text-foreground mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto lg:mx-0">
+                  {step.desc}
+                </p>
+              </div>
+            </SectionReveal>
+          ))}
+        </div>
       </div>
     </div>
   </section>
