@@ -2,55 +2,81 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
 const HeroSection = () => (
-  <section className="relative min-h-screen flex items-center overflow-hidden">
-    {/* Animated gradient bg */}
-    <div
-      className="absolute inset-0 animate-gradient-shift"
-      style={{
-        background: "var(--gradient-hero)",
-        backgroundSize: "200% 200%",
-      }}
+  <section className="relative min-h-screen flex items-center overflow-hidden grain-overlay">
+    {/* Background */}
+    <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
+    
+    {/* Decorative organic shapes */}
+    <div className="absolute top-[10%] right-[5%] w-[500px] h-[500px] organic-shape bg-primary/[0.06] blur-2xl" />
+    <div className="absolute bottom-[15%] left-[10%] w-64 h-64 rounded-full bg-accent/[0.08] blur-2xl" />
+    
+    {/* Floating mustard accent */}
+    <motion.div
+      animate={{ y: [-8, 8, -8] }}
+      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      className="absolute top-[30%] right-[15%] w-16 h-16 rounded-full bg-accent/20 hidden lg:block"
     />
-    {/* Subtle decorative circles */}
-    <div className="absolute top-20 right-10 w-72 h-72 rounded-full bg-primary/5 blur-3xl" />
-    <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full bg-accent/5 blur-3xl" />
+    <motion.div
+      animate={{ y: [6, -10, 6] }}
+      transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      className="absolute bottom-[25%] right-[25%] w-8 h-8 rounded-full bg-primary/15 hidden lg:block"
+    />
 
     <div className="container mx-auto px-4 md:px-8 relative z-10">
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left content — spans 7 cols */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-xl"
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="lg:col-span-7 max-w-2xl"
         >
-          <p className="text-primary font-medium mb-4 tracking-wide text-sm uppercase">
-            Est. 2017 · Kondapur, Hyderabad
-          </p>
-          <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
-            Confidential Counseling for Individuals, Couples & Children
+          <div className="flex items-center gap-3 mb-6">
+            <span className="w-8 h-[2px] bg-accent" />
+            <p className="text-muted-foreground font-medium text-sm tracking-widest uppercase">
+              Est. 2017 · Kondapur, Hyderabad
+            </p>
+          </div>
+          
+          <h1 className="font-heading text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold text-foreground leading-[1.1] mb-8">
+            Confidential, Structured Counseling for{" "}
+            <span className="text-primary">Real-Life</span> Challenges.
           </h1>
-          <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-8">
-            A structured, non-judgmental space where you can work through life's challenges with a qualified counseling psychologist — in person or online.
+          
+          <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-10 max-w-lg">
+            A private practice where qualified therapeutic support meets practical, 
+            evidence-based methods — for individuals, couples, and children.
           </p>
+          
           <div className="flex flex-wrap gap-4">
             <Button variant="hero" size="lg" asChild>
               <a href="#contact">Book Appointment</a>
             </Button>
             <Button variant="heroOutline" size="lg" asChild>
-              <a href="#services">Explore Services</a>
+              <a href="#services">View Services</a>
             </Button>
           </div>
         </motion.div>
 
-        {/* Placeholder for clinic image */}
+        {/* Right — asymmetric image placeholder */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="hidden lg:flex items-center justify-center"
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.9, delay: 0.3 }}
+          className="lg:col-span-5 hidden lg:block"
         >
-          <div className="w-full max-w-md aspect-[4/5] rounded-2xl bg-secondary/60 border border-border flex items-center justify-center">
-            <span className="text-muted-foreground text-sm">Clinic Image</span>
+          <div className="relative">
+            {/* Background organic shape */}
+            <div className="absolute -inset-4 organic-shape bg-primary/[0.08]" />
+            {/* Image container */}
+            <div 
+              className="relative w-full aspect-[4/5] rounded-[2rem_4rem_2rem_4rem] bg-secondary/80 border border-border/40 flex items-center justify-center overflow-hidden"
+              style={{ boxShadow: "var(--shadow-elevated)" }}
+            >
+              <span className="text-muted-foreground text-sm z-10">Clinic Interior</span>
+            </div>
+            {/* Mustard floating accent */}
+            <div className="absolute -bottom-6 -left-6 w-24 h-24 rounded-2xl bg-accent/20 -z-10 animate-float" />
           </div>
         </motion.div>
       </div>

@@ -1,77 +1,87 @@
 import SectionReveal from "./SectionReveal";
 import { motion } from "framer-motion";
-import { Heart, Users, Baby, CloudRain, ClipboardCheck, BookOpen, Monitor } from "lucide-react";
 
 const services = [
   {
-    icon: Heart,
     title: "Individual Counseling",
-    desc: "One-on-one sessions addressing anxiety, depression, stress, self-esteem, and personal growth in a confidential setting.",
+    desc: "One-on-one therapy addressing anxiety, depression, self-esteem, and personal transitions — grounded in evidence-based frameworks tailored to your goals.",
   },
   {
-    icon: Users,
     title: "Marriage & Relationship Counseling",
-    desc: "Structured support for couples working through communication challenges, conflict, trust issues, or life transitions.",
+    desc: "Structured support for couples navigating communication breakdowns, trust issues, conflict patterns, or major life changes together.",
   },
   {
-    icon: Baby,
     title: "Child Counseling",
-    desc: "Age-appropriate therapeutic approaches for behavioral concerns, emotional regulation, academic stress, and social difficulties.",
+    desc: "Age-appropriate therapeutic techniques for behavioral concerns, emotional regulation, academic stress, and social skill development.",
   },
   {
-    icon: CloudRain,
     title: "Grief Counseling",
-    desc: "Compassionate guidance through loss and bereavement, helping you process emotions at your own pace.",
+    desc: "A safe space to process loss at your own pace — without timelines, platitudes, or pressure to 'move on' before you're ready.",
   },
   {
-    icon: ClipboardCheck,
     title: "Psychological Assessments",
-    desc: "Comprehensive screenings and assessments for learning difficulties, behavioral concerns, and cognitive evaluation.",
+    desc: "Standardized screenings for learning disabilities, behavioral patterns, attention challenges, and cognitive functioning.",
   },
   {
-    icon: BookOpen,
     title: "Remedial Support",
-    desc: "Targeted interventions for children with learning difficulties including dyslexia, dyscalculia, and attention challenges.",
+    desc: "Targeted interventions for children with dyslexia, dyscalculia, dysgraphia, and attention-related learning difficulties.",
   },
   {
-    icon: Monitor,
     title: "Online Counseling",
-    desc: "Secure, convenient video sessions for clients who prefer therapy from home or are located outside Hyderabad.",
+    desc: "Secure video sessions with the same clinical structure as in-person visits — for clients outside Hyderabad or preferring remote therapy.",
   },
 ];
 
 const ServicesSection = () => (
-  <section id="services" className="py-20 md:py-28 bg-secondary/40">
-    <div className="container mx-auto px-4 md:px-8">
+  <section id="services" className="py-24 md:py-32 relative overflow-hidden" style={{ background: "var(--gradient-deep)" }}>
+    {/* Grain overlay on dark bg */}
+    <div className="absolute inset-0 opacity-[0.04]" style={{
+      backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")"
+    }} />
+    
+    <div className="container mx-auto px-4 md:px-8 relative z-10">
       <SectionReveal>
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-primary font-medium text-sm uppercase tracking-wide mb-2">
-            What We Offer
-          </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground">
-            Services
-          </h2>
+        <div className="flex items-start gap-8 mb-16">
+          {/* Vertical label */}
+          <div className="hidden md:flex items-center">
+            <span className="text-primary-foreground/20 font-heading text-7xl font-bold leading-none tracking-tight" style={{ writingMode: 'vertical-lr' }}>
+              Services
+            </span>
+          </div>
+
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="w-8 h-[2px] bg-accent" />
+              <p className="text-accent font-medium text-sm uppercase tracking-widest">
+                What We Offer
+              </p>
+            </div>
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground">
+              Therapy Designed for Your Situation
+            </h2>
+          </div>
         </div>
       </SectionReveal>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="space-y-1">
         {services.map((s, i) => (
-          <SectionReveal key={s.title} delay={i * 0.08}>
+          <SectionReveal key={s.title} delay={i * 0.06}>
             <motion.div
-              whileHover={{ y: -4 }}
+              whileHover={{ x: 8 }}
               transition={{ duration: 0.25 }}
-              className="bg-card rounded-xl p-6 shadow-sm hover:shadow-md border border-border/60 transition-shadow h-full"
-              style={{ boxShadow: "var(--shadow-card)" }}
+              className="group relative py-6 px-6 md:px-8 rounded-xl transition-colors hover:bg-primary-foreground/[0.05] service-hover-line cursor-default"
             >
-              <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <s.icon className="w-5 h-5 text-primary" />
+              <div className="grid md:grid-cols-12 gap-4 items-baseline">
+                <span className="md:col-span-1 text-accent/60 font-heading text-sm font-semibold">
+                  0{i + 1}
+                </span>
+                <h3 className="md:col-span-4 font-heading text-xl font-semibold text-primary-foreground group-hover:text-accent transition-colors">
+                  {s.title}
+                </h3>
+                <p className="md:col-span-7 text-primary-foreground/60 text-sm leading-relaxed">
+                  {s.desc}
+                </p>
               </div>
-              <h3 className="font-heading text-lg font-semibold text-foreground mb-2">
-                {s.title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {s.desc}
-              </p>
             </motion.div>
           </SectionReveal>
         ))}
